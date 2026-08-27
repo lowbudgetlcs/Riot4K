@@ -1,9 +1,47 @@
+public final class com/lowbudgetlcs/riot4k/api/PagingKt {
+	public static final field MAX_MATCH_ID_PAGE I
+	public static final fun matchIdsFlow (Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;I)Lkotlinx/coroutines/flow/Flow;
+	public static final fun matchIdsFlow (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun matchIdsFlow$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun matchIdsFlow$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
 public final class com/lowbudgetlcs/riot4k/api/Riot4K {
 	public static final field Companion Lcom/lowbudgetlcs/riot4k/api/Riot4K$Companion;
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/RiotHttpClient;)V
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/config/Riot4KConfig;)V
 	public final fun accountV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/AccountV1;
+	public final fun championMasteryV4 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ChampionMasteryV4;
+	public final fun championV3 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ChampionV3;
+	public final fun clashV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ClashV1;
 	public final fun close ()V
+	public final fun leagueExpV4 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LeagueExpV4;
+	public final fun leagueV4 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LeagueV4;
+	public final fun lolChallengesV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LolChallengesV1;
+	public final fun lolRsoMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LolRsoMatchV1;
+	public final fun lolStatusV4 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LolStatusV4;
+	public final fun lorDeckV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LorDeckV1;
+	public final fun lorInventoryV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LorInventoryV1;
+	public final fun lorMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LorMatchV1;
+	public final fun lorRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LorRankedV1;
+	public final fun lorStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/LorStatusV1;
+	public final fun matchV5 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;
+	public final fun riftboundContentV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/RiftboundContentV1;
+	public final fun spectatorTftV5 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/SpectatorTftV5;
+	public final fun spectatorV5 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/SpectatorV5;
+	public final fun summonerV4 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/SummonerV4;
+	public final fun tftLeagueV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1;
+	public final fun tftMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;
+	public final fun tftStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TftStatusV1;
+	public final fun tftSummonerV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TftSummonerV1;
+	public final fun tournamentStubV5 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TournamentStubV5;
+	public final fun tournamentV5 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/TournamentV5;
+	public final fun valConsoleMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValConsoleMatchV1;
+	public final fun valConsoleRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValConsoleRankedV1;
+	public final fun valContentV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValContentV1;
+	public final fun valMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValMatchV1;
+	public final fun valRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValRankedV1;
+	public final fun valStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/endpoints/ValStatusV1;
 }
 
 public final class com/lowbudgetlcs/riot4k/api/Riot4K$Companion {
@@ -11,11 +49,308 @@ public final class com/lowbudgetlcs/riot4k/api/Riot4K$Companion {
 }
 
 public final class com/lowbudgetlcs/riot4k/api/endpoints/AccountV1 {
+	public final fun getActiveRegion (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getActiveShard (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getByAccessToken (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getByPuuid (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getByRiotId (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ChampionMasteryV4 {
+	public final fun getAllChampionMasteriesByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChampionMasteryByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChampionMasteryScoreByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTopChampionMasteriesByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getTopChampionMasteriesByPUUID$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/ChampionMasteryV4;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ChampionV3 {
+	public final fun getChampionInfo (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ClashV1 {
+	public final fun getPlayersByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTeamById (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTournamentById (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;ILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTournamentByTeam (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTournaments (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LeagueExpV4 {
+	public final fun getLeagueEntries (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getLeagueEntries$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/LeagueExpV4;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LeagueV4 {
+	public final fun getChallengerLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getGrandmasterLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getLeagueEntries (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getLeagueEntries$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/LeagueV4;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getLeagueEntriesByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMasterLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LolChallengesV1 {
+	public final fun getAllChallengeConfigs (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAllChallengePercentiles (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChallengeConfigs (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getChallengeLeaderboards (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLjava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getChallengeLeaderboards$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/LolChallengesV1;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLjava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getChallengePercentiles (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getPlayerData (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LolRsoMatchV1 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchIds (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getMatchIds$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/LolRsoMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getTimeline (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LolStatusV4 {
+	public final fun getPlatformData (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LorDeckV1 {
+	public final fun createDeck (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/lordeck/v1/NewDeckDto;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getDecks (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LorInventoryV1 {
+	public final fun getCards (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LorMatchV1 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchIdsByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LorRankedV1 {
+	public final fun getLeaderboards (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/LorStatusV1 {
+	public final fun getPlatformData (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/MatchV5 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchIdsByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getMatchIdsByPUUID$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getReplay (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTimeline (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/RiftboundContentV1 {
+	public final fun getContent (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getContent$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/RiftboundContentV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/SpectatorTftV5 {
+	public final fun getCurrentGameInfoByPuuid (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/SpectatorV5 {
+	public final fun getCurrentGameInfoByPuuid (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/SummonerV4 {
+	public final fun getByAccessToken (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1 {
+	public final fun getChallengerLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getChallengerLeague$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getGrandmasterLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getGrandmasterLeague$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getLeagueEntries (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getLeagueEntries$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getLeagueEntriesByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMasterLeague (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getMasterLeague$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftLeagueV1;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getTopRatedLadder (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchIdsByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getMatchIdsByPUUID$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TftStatusV1 {
+	public final fun getPlatformData (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TftSummonerV1 {
+	public final fun getByAccessToken (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getByPUUID (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TournamentStubV5 {
+	public final fun createTournamentCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentCodeParametersV5;JLjava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createTournamentCode$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TournamentStubV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentCodeParametersV5;JLjava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getLobbyEventsByCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTournamentCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun registerProviderData (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/ProviderRegistrationParametersV5;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun registerTournament (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentRegistrationParametersV5;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/TournamentV5 {
+	public final fun createTournamentCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeParametersV5;JLjava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun createTournamentCode$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TournamentV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeParametersV5;JLjava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun getGames (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getLobbyEventsByCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getTournamentCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun registerProviderData (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/ProviderRegistrationParametersV5;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun registerTournament (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentRegistrationParametersV5;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun updateCode (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeUpdateParametersV5;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValConsoleMatchV1 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchlist (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getRecent (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValConsoleRankedV1 {
+	public final fun getLeaderboard (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getLeaderboard$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/ValConsoleRankedV1;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValContentV1 {
+	public final fun getContent (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getContent$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/ValContentV1;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValMatchV1 {
+	public final fun getMatch (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMatchlist (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getRecent (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValRankedV1 {
+	public final fun getLeaderboard (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun getLeaderboard$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/ValRankedV1;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/endpoints/ValStatusV1 {
+	public final fun getPlatformData (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
 public final class com/lowbudgetlcs/riot4k/api/java/AccountV1Async {
+	public final fun getActiveRegionAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getActiveShardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getByAccessTokenAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getByPuuidAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
 	public final fun getByRiotIdAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ChampionMasteryV4Async {
+	public final fun getAllChampionMasteriesByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChampionMasteryByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;I)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChampionMasteryScoreByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTopChampionMasteriesByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTopChampionMasteriesByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getTopChampionMasteriesByPUUIDAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/ChampionMasteryV4Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ChampionV3Async {
+	public final fun getChampionInfoAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ClashV1Async {
+	public final fun getPlayersByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTeamByIdAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTournamentByIdAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;I)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTournamentByTeamAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTournamentsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LeagueExpV4Async {
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getLeagueEntriesAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/LeagueExpV4Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LeagueV4Async {
+	public final fun getChallengerLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getGrandmasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getLeagueEntriesAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/LeagueV4Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LolChallengesV1Async {
+	public final fun getAllChallengeConfigsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getAllChallengePercentilesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChallengeConfigsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;J)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChallengeLeaderboardsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLjava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChallengeLeaderboardsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLjava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getChallengeLeaderboardsAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/LolChallengesV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;JLjava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChallengePercentilesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;J)Ljava/util/concurrent/CompletableFuture;
+	public final fun getPlayerDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LolRsoMatchV1Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getMatchIdsAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/LolRsoMatchV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/Integer;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTimelineAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LolStatusV4Async {
+	public final fun getPlatformDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LorDeckV1Async {
+	public final fun createDeckAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/lordeck/v1/NewDeckDto;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getDecksAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LorInventoryV1Async {
+	public final fun getCardsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LorMatchV1Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LorRankedV1Async {
+	public final fun getLeaderboardsAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/LorStatusV1Async {
+	public final fun getPlatformDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/MatchV5Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getMatchIdsByPUUIDAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/MatchV5Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getReplayAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTimelineAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/RiftboundContentV1Async {
+	public final fun getContentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getContentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getContentAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/RiftboundContentV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
 }
 
 public final class com/lowbudgetlcs/riot4k/api/java/Riot4KAsync : java/lang/AutoCloseable {
@@ -23,11 +358,149 @@ public final class com/lowbudgetlcs/riot4k/api/java/Riot4KAsync : java/lang/Auto
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/api/Riot4K;)V
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/config/Riot4KConfig;)V
 	public final fun accountV1 ()Lcom/lowbudgetlcs/riot4k/api/java/AccountV1Async;
+	public final fun championMasteryV4 ()Lcom/lowbudgetlcs/riot4k/api/java/ChampionMasteryV4Async;
+	public final fun championV3 ()Lcom/lowbudgetlcs/riot4k/api/java/ChampionV3Async;
+	public final fun clashV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ClashV1Async;
 	public fun close ()V
 	public static final fun create (Ljava/lang/String;)Lcom/lowbudgetlcs/riot4k/api/java/Riot4KAsync;
+	public final fun leagueExpV4 ()Lcom/lowbudgetlcs/riot4k/api/java/LeagueExpV4Async;
+	public final fun leagueV4 ()Lcom/lowbudgetlcs/riot4k/api/java/LeagueV4Async;
+	public final fun lolChallengesV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LolChallengesV1Async;
+	public final fun lolRsoMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LolRsoMatchV1Async;
+	public final fun lolStatusV4 ()Lcom/lowbudgetlcs/riot4k/api/java/LolStatusV4Async;
+	public final fun lorDeckV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LorDeckV1Async;
+	public final fun lorInventoryV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LorInventoryV1Async;
+	public final fun lorMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LorMatchV1Async;
+	public final fun lorRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LorRankedV1Async;
+	public final fun lorStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/java/LorStatusV1Async;
+	public final fun matchV5 ()Lcom/lowbudgetlcs/riot4k/api/java/MatchV5Async;
+	public final fun riftboundContentV1 ()Lcom/lowbudgetlcs/riot4k/api/java/RiftboundContentV1Async;
+	public final fun spectatorTftV5 ()Lcom/lowbudgetlcs/riot4k/api/java/SpectatorTftV5Async;
+	public final fun spectatorV5 ()Lcom/lowbudgetlcs/riot4k/api/java/SpectatorV5Async;
+	public final fun summonerV4 ()Lcom/lowbudgetlcs/riot4k/api/java/SummonerV4Async;
+	public final fun tftLeagueV1 ()Lcom/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async;
+	public final fun tftMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/java/TftMatchV1Async;
+	public final fun tftStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/java/TftStatusV1Async;
+	public final fun tftSummonerV1 ()Lcom/lowbudgetlcs/riot4k/api/java/TftSummonerV1Async;
+	public final fun tournamentStubV5 ()Lcom/lowbudgetlcs/riot4k/api/java/TournamentStubV5Async;
+	public final fun tournamentV5 ()Lcom/lowbudgetlcs/riot4k/api/java/TournamentV5Async;
+	public final fun valConsoleMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValConsoleMatchV1Async;
+	public final fun valConsoleRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValConsoleRankedV1Async;
+	public final fun valContentV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValContentV1Async;
+	public final fun valMatchV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValMatchV1Async;
+	public final fun valRankedV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValRankedV1Async;
+	public final fun valStatusV1 ()Lcom/lowbudgetlcs/riot4k/api/java/ValStatusV1Async;
 }
 
 public final class com/lowbudgetlcs/riot4k/api/java/Riot4KAsync$Companion {
 	public final fun create (Ljava/lang/String;)Lcom/lowbudgetlcs/riot4k/api/java/Riot4KAsync;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/SpectatorTftV5Async {
+	public final fun getCurrentGameInfoByPuuidAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/SpectatorV5Async {
+	public final fun getCurrentGameInfoByPuuidAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/SummonerV4Async {
+	public final fun getByAccessTokenAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async {
+	public final fun getChallengerLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getChallengerLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getChallengerLeagueAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getGrandmasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getGrandmasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getGrandmasterLeagueAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getLeagueEntriesAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeagueEntriesByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMasterLeagueAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getMasterLeagueAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TftLeagueV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTopRatedLadderAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TftMatchV1Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchIdsByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getMatchIdsByPUUIDAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TftMatchV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TftStatusV1Async {
+	public final fun getPlatformDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TftSummonerV1Async {
+	public final fun getByAccessTokenAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getByPUUIDAsync (Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TournamentStubV5Async {
+	public final fun createTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentCodeParametersV5;J)Ljava/util/concurrent/CompletableFuture;
+	public final fun createTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentCodeParametersV5;JLjava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun createTournamentCodeAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TournamentStubV5Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentCodeParametersV5;JLjava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLobbyEventsByCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun registerProviderDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/ProviderRegistrationParametersV5;)Ljava/util/concurrent/CompletableFuture;
+	public final fun registerTournamentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournamentstub/v5/TournamentRegistrationParametersV5;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/TournamentV5Async {
+	public final fun createTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeParametersV5;J)Ljava/util/concurrent/CompletableFuture;
+	public final fun createTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeParametersV5;JLjava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun createTournamentCodeAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/TournamentV5Async;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeParametersV5;JLjava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getGamesAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLobbyEventsByCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getTournamentCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun registerProviderDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/ProviderRegistrationParametersV5;)Ljava/util/concurrent/CompletableFuture;
+	public final fun registerTournamentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentRegistrationParametersV5;)Ljava/util/concurrent/CompletableFuture;
+	public final fun updateCodeAsync (Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Lcom/lowbudgetlcs/riot4k/models/tournament/v5/TournamentCodeUpdateParametersV5;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValConsoleMatchV1Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchlistAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getRecentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValConsoleRankedV1Async {
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getLeaderboardAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/ValConsoleRankedV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValContentV1Async {
+	public final fun getContentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getContentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getContentAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/ValContentV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValMatchV1Async {
+	public final fun getMatchAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getMatchlistAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getRecentAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValRankedV1Async {
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public final fun getLeaderboardAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;)Ljava/util/concurrent/CompletableFuture;
+	public static synthetic fun getLeaderboardAsync$default (Lcom/lowbudgetlcs/riot4k/api/java/ValRankedV1Async;Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;Ljava/lang/String;Ljava/lang/Integer;Ljava/lang/Integer;ILjava/lang/Object;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public final class com/lowbudgetlcs/riot4k/api/java/ValStatusV1Async {
+	public final fun getPlatformDataAsync (Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;)Ljava/util/concurrent/CompletableFuture;
 }
 

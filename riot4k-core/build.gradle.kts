@@ -44,9 +44,12 @@ kotlin {
     }
 
     sourceSets {
+        commonMain {
+            kotlin.srcDir("src/commonMain/generated/kotlin")
+        }
         commonMain.dependencies {
             api(libs.kotlinx.coroutines.core)
-            implementation(libs.ktor.client.core)
+            api(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
         }
@@ -81,3 +84,8 @@ kotlin {
     explicitApi()
 }
 
+tasks.named<Jar>("jvmJar") {
+    manifest {
+        attributes("Automatic-Module-Name" to "com.lowbudgetlcs.riot4k.core")
+    }
+}

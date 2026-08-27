@@ -10,6 +10,9 @@ import io.ktor.server.response.respondText
 import io.ktor.server.routing.get
 import io.ktor.server.routing.routing
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.jsonArray
 import java.nio.file.Path
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.io.path.readText
@@ -56,6 +59,24 @@ class MockRiotServer(private val fixturesDir: Path) : AutoCloseable {
                         else -> call.respondSuccess(gameName, tagLine)
                     }
                 }
+                get("/lol/match/v5/matches/by-puuid/{puuid}/ids") {
+                    val count = call.request.queryParameters["count"]?.toIntOrNull()
+                    val ids = Json.parseToJsonElement(fixture("match-v5.match-ids.success.json")).jsonArray
+                    val page = if (count == null) ids else JsonArray(ids.take(count))
+                    call.respondJson(page.toString())
+                }
+                get("/lol/summoner/v4/summoners/by-puuid/{puuid}") {
+                    val puuid = call.parameters["puuid"].orEmpty()
+                    if (puuid == "unknown") {
+                        call.respondText(
+                            fixture("account-v1.by-riot-id.not-found.json"),
+                            ContentType.Application.Json,
+                            HttpStatusCode.NotFound,
+                        )
+                    } else {
+                        call.respondJson(fixture("summoner-v4.by-puuid.success.json").replace("{puuid}", puuid))
+                    }
+                }
             }
         }.start(wait = false)
         engine = server
@@ -66,16 +87,16 @@ class MockRiotServer(private val fixturesDir: Path) : AutoCloseable {
     private suspend fun io.ktor.server.application.ApplicationCall.respondSuccess(
         gameName: String,
         tagLine: String,
-    ) {
+    ) = respondJson(
+        fixture("account-v1.by-riot-id.success.json")
+            .replace("{gameName}", gameName)
+            .replace("{tagLine}", tagLine),
+    )
+
+    private suspend fun io.ktor.server.application.ApplicationCall.respondJson(body: String) {
         response.header("X-App-Rate-Limit", "20:1,100:120")
         response.header("X-Method-Rate-Limit", "2000:10")
-        respondText(
-            fixture("account-v1.by-riot-id.success.json")
-                .replace("{gameName}", gameName)
-                .replace("{tagLine}", tagLine),
-            ContentType.Application.Json,
-            HttpStatusCode.OK,
-        )
+        respondText(body, ContentType.Application.Json, HttpStatusCode.OK)
     }
 
     private fun fixture(name: String): String = fixturesDir.resolve(name).readText()

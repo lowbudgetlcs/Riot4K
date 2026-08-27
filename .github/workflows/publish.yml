@@ -6,7 +6,8 @@ on:
     tags: [ "v*" ]
 
 permissions:
-  contents: read
+  contents: write
+  id-token: write
 
 jobs:
   publish:
@@ -14,16 +15,16 @@ jobs:
     name: Publish to Maven Central (snapshot on main, release on tag)
     runs-on: macos-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
     - name: Validate Gradle Wrapper
       uses: gradle/actions/wrapper-validation@v4
     - name: Cache Kotlin/Native toolchain
-      uses: actions/cache@v4
+      uses: actions/cache@v5
       with:
         path: ~/.konan
         key: ${{ runner.os }}-konan-${{ hashFiles('gradle/libs.versions.toml') }}
     - name: Set up JDK 21
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         java-version: '21'
         distribution: 'temurin'
@@ -52,7 +53,7 @@ jobs:
         else
           echo "gradle_args=" >> "${GITHUB_OUTPUT}"
         fi
-    - name: Publish
+    - name: Publish to Maven Central
       if: steps.creds.outputs.present == 'true'
       run: ./gradlew ${{ steps.version.outputs.gradle_args }} publishToMavenCentral --no-configuration-cache
       env:
@@ -61,3 +62,80 @@ jobs:
         ORG_GRADLE_PROJECT_signingInMemoryKeyId: ${{ secrets.SIGNING_KEY_ID }}
         ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.SIGNING_PASSWORD }}
         ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_KEY_CONTENTS }}
+
+  npm:
+    name: Publish to npm (release on tag)
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - name: Set up JDK 21
+      uses: actions/setup-java@v5
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+    - name: Set up Node
+      uses: actions/setup-node@v5
+      with:
+        node-version: 22
+        registry-url: https://registry.npmjs.org
+    - name: Build JS distribution
+      run: ./gradlew -Pversion=${GITHUB_REF_NAME#v} :riot4k-api:jsNodeProductionLibraryDistribution
+    - name: Build package
+      working-directory: riot4k-ts
+      run: |
+        npm ci
+        npm version --no-git-tag-version "${GITHUB_REF_NAME#v}"
+        npm run build
+    - name: Publish
+      working-directory: riot4k-ts
+      run: npm publish --provenance --access public
+      env:
+        NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  swift:
+    name: Publish XCFramework for Swift Package Manager (release on tag)
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-latest
+    steps:
+    - uses: actions/checkout@v5
+      with:
+        ref: main
+        fetch-depth: 0
+    - name: Cache Kotlin/Native toolchain
+      uses: actions/cache@v5
+      with:
+        path: ~/.konan
+        key: ${{ runner.os }}-konan-${{ hashFiles('gradle/libs.versions.toml') }}
+    - name: Set up JDK 21
+      uses: actions/setup-java@v5
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+    - name: Set up Gradle
+      uses: gradle/actions/setup-gradle@v4
+    - name: Build XCFramework
+      run: |
+        git checkout "${GITHUB_REF_NAME}"
+        ./gradlew -Pversion=${GITHUB_REF_NAME#v} :riot4k-api:assembleRiot4KSDKReleaseXCFramework
+        cd riot4k-api/build/XCFrameworks/release
+        zip -qry Riot4KSDK.xcframework.zip Riot4KSDK.xcframework
+        echo "checksum=$(swift package compute-checksum Riot4KSDK.xcframework.zip)" >> "$GITHUB_ENV"
+    - name: Attach to GitHub Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1 \
+          || gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --generate-notes
+        gh release upload "${GITHUB_REF_NAME}" riot4k-api/build/XCFrameworks/release/Riot4KSDK.xcframework.zip --clobber
+    - name: Point Package.swift at the release
+      run: |
+        git checkout main
+        url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/Riot4KSDK.xcframework.zip"
+        sed -i '' -E "s#url: \"[^\"]+\"#url: \"${url}\"#; s#checksum: \"[^\"]+\"#checksum: \"${checksum}\"#" Package.swift
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -am "point Package.swift at ${GITHUB_REF_NAME}"
+        git push origin main

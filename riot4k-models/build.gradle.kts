@@ -43,6 +43,9 @@ kotlin {
     }
 
     sourceSets {
+        commonMain {
+            kotlin.srcDir("src/commonMain/generated/kotlin")
+        }
         commonMain.dependencies {
             // @Serializable models expose serialization types to consumers.
             api(libs.kotlinx.serialization.json)
@@ -50,4 +53,10 @@ kotlin {
     }
 
     explicitApi()
+}
+
+tasks.named<Jar>("jvmJar") {
+    manifest {
+        attributes("Automatic-Module-Name" to "com.lowbudgetlcs.riot4k.models")
+    }
 }

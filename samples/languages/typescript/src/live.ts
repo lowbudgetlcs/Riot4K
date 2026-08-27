@@ -1,4 +1,4 @@
-import { Riot4KJs } from "riot4k-api";
+import { Riot4K } from "@lowbudgetlcs/riot4k";
 import { AccountRepository } from "./accountRepository.js";
 
 const apiKey = process.env.RIOT_API_KEY;
@@ -9,7 +9,7 @@ if (!apiKey) {
 const gameName = process.argv[2] ?? "Hide on bush";
 const tagLine = process.argv[3] ?? "KR1";
 
-const riot4k = new Riot4KJs(apiKey);
+const riot4k = new Riot4K(apiKey);
 const repository = new AccountRepository(riot4k);
 try {
   const lookup = await repository.lookup("AMERICAS", gameName, tagLine);

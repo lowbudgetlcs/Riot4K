@@ -43,16 +43,16 @@ fixtures are defined in [`fixtures/README.md`](fixtures/README.md).
   embed the server in-process; nothing to start manually.
 - `languages/typescript`'s vitest setup spawns it automatically (build it once
   first with `./gradlew -p samples :mock-riot-server:installDist`, and build the
-  JS distribution with `./gradlew :riot4k-api:jsNodeProductionLibraryDistribution`
-  before `npm install`).
+  npm package as described below before `npm install`).
 - `languages/swift` expects the server's port in `MOCK_RIOT_PORT`; use
   `scripts/mock-server.sh start` / `stop`, or just run `run-tests.sh`.
 
 ## Prerequisites per sample
 
 - **languages/typescript**: Node 22+. The SDK is consumed via a `file:`
-  dependency on `riot4k-api/build/dist/js/productionLibrary` — build it before
-  installing.
+  dependency on the `riot4k-ts` npm package — build it first with
+  `./gradlew :riot4k-api:jsNodeProductionLibraryDistribution` followed by
+  `npm ci && npm run build` in `riot4k-ts/`.
 - **languages/swift**: macOS with Xcode. Build the framework first:
   `./gradlew :riot4k-api:assembleRiot4KSDKReleaseXCFramework`.
 - **platforms/linux**: build with

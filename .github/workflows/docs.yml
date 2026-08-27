@@ -21,9 +21,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v5
     - name: Set up JDK 21
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         java-version: '21'
         distribution: 'temurin'
@@ -31,6 +31,8 @@ jobs:
       uses: gradle/actions/setup-gradle@v4
     - name: Generate API docs
       run: ./gradlew dokkaGenerate
+    - name: Pin custom domain
+      run: echo "riot4k.lowbudgetlcs.com" > build/dokka/html/CNAME
     - name: Configure GitHub Pages
       uses: actions/configure-pages@v5
       with:

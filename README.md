@@ -94,21 +94,25 @@ try (var riot4k = Riot4KAsync.create(apiKey)) {
 
 ### TypeScript / JavaScript
 
-The JS distribution ships Promise-based classes with generated TypeScript
-definitions; results are tagged objects. See [`samples/languages/typescript`](samples/languages/typescript).
+`@lowbudgetlcs/riot4k` wraps the Kotlin/JS build in a TypeScript-first facade:
+every DTO is a plain interface, routes are string-literal unions, and results
+are a discriminated union — `result.data` is only reachable after narrowing.
+See [`samples/languages/typescript`](samples/languages/typescript).
 
 ```ts
-const riot4k = new Riot4KJs(apiKey);
+import { Riot4K } from "@lowbudgetlcs/riot4k";
+
+const riot4k = new Riot4K(apiKey);
 const result = await riot4k.accountV1().getByRiotId("AMERICAS", "gameName", "tagLine");
-if (result.type === "success") console.log(result.account?.puuid);
+if (result.type === "success") console.log(result.data.puuid);
 riot4k.close();
 ```
 
 ### Swift
 
-Build the XCFramework with `./gradlew :riot4k-api:assembleRiot4KSDKReleaseXCFramework`
-and add it to your project (SPM `binaryTarget` or direct embed); suspend
-functions import as `async`, and results switch exhaustively. See
+Add the package via Swift Package Manager (see Installation) or build the
+XCFramework yourself with `./gradlew :riot4k-api:assembleRiot4KSDKReleaseXCFramework`;
+suspend functions import as `async`, and results switch exhaustively. See
 [`samples/languages/swift`](samples/languages/swift).
 
 ```swift
@@ -125,49 +129,77 @@ Complete, tested example projects for all eight platforms live in
 
 ## Installation
 
-Riot4K is in **early development** and not yet published to Maven Central —
-the first release lands there as `com.lowbudgetlcs:riot4k-api`. Until then,
-consume it from source (`includeBuild`, as the [samples](samples/README.md) do)
-or watch the repo for the `v0.1.0` release.
+Riot4K is in **early development**: the first release is `v0.1.0` and lands
+on Maven Central, npm, and GitHub Releases at once. Until then, consume it from
+source (`includeBuild`, as the [samples](samples/README.md) do) or watch the
+repo for the tag.
+
+**Gradle (Kotlin, Java, Android, multiplatform)**
+
+```kotlin
+dependencies {
+    implementation("com.lowbudgetlcs:riot4k-api:0.1.0")
+}
+```
+
+**npm (TypeScript / JavaScript, Node 20+ and browsers)**
+
+```sh
+npm install @lowbudgetlcs/riot4k
+```
+
+**Swift Package Manager (iOS 15+, macOS 12+)**
+
+Add `https://github.com/lowbudgetlcs/Riot4K` as a package dependency in Xcode,
+or in `Package.swift`:
+
+```swift
+.package(url: "https://github.com/lowbudgetlcs/Riot4K", from: "0.1.0")
+```
+
+CocoaPods and Carthage are not supported (CocoaPods trunk goes read-only in
+December 2026; Carthage is unmaintained).
 
 ## Compatibility
 
-Endpoint coverage is expanding; account-v1 is the reference implementation and
-the remaining endpoints follow via schema-driven generation.
+Every endpoint in Riot's API reference is available on every platform. The
+models, endpoints, and Java/JavaScript facades are generated from
+[riotapi-schema](https://github.com/MingweiSamuel/riotapi-schema) (vendored in
+[`schema/`](schema)); run `./gradlew generateRiotApi` after updating it.
 
-| API Endpoint          | Game                  | JVM | Android | iOS | macOS | Linux | JS |
-| --------------------- | --------------------- | --- | ------- | --- | ----- | ----- | -- |
-| `account-v1`          | Riftbound RSO         | ✅  | ✅      | ✅  | ✅    | ✅    | ✅  |
-| `champion-mastery-v4` | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `champion-v3`         | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `clash-v1`            | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `league-exp-v4`       | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `league-v4`           | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lol-challenges-v1`   | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lol-rso-match-v1`    | League of Legends RSO | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lol-status-v4`       | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lor-deck-v1`         | Legends of Runeterra RSO | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lor-inventory-v1`    | Legends of Runeterra RSO | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lor-match-v1`        | Legends of Runeterra  | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lor-ranked-v1`       | Legends of Runeterra  | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `lor-status-v1`       | Legends of Runeterra  | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `match-v5`            | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `riftbound-content-v1`| Riftbound             | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `spectator-tft-v5`    | Teamfight Tactics     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `spectator-v5`        | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `summoner-v4`         | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tft-league-v1`       | Teamfight Tactics     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tft-match-v1`        | Teamfight Tactics     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tft-status-v1`       | Teamfight Tactics     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tft-summoner-v1`     | Teamfight Tactics RSO | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tournament-stub-v5`  | League of Legends     | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `tournament-v5`       | League of Legends Tournaments | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-console-match-v1`| VALORANT              | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-console-ranked-v1`| VALORANT             | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-content-v1`      | VALORANT              | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-match-v1`        | VALORANT              | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-ranked-v1`       | VALORANT              | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
-| `val-status-v1`       | VALORANT              | ❌  | ❌      | ❌  | ❌    | ❌    | ❌  |
+| API Endpoint | Game | Methods | JVM | Android | iOS | macOS | Linux | JS |
+| ------------ | ---- | ------: | --- | ------- | --- | ----- | ----- | -- |
+| `account-v1` | Riot Account | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `champion-mastery-v4` | League of Legends | 4 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `champion-v3` | League of Legends | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `clash-v1` | League of Legends | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `league-exp-v4` | League of Legends | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `league-v4` | League of Legends | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lol-challenges-v1` | League of Legends | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lol-rso-match-v1` | League of Legends | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lol-status-v4` | League of Legends | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lor-deck-v1` | Legends of Runeterra | 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lor-inventory-v1` | Legends of Runeterra | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lor-match-v1` | Legends of Runeterra | 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lor-ranked-v1` | Legends of Runeterra | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `lor-status-v1` | Legends of Runeterra | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `match-v5` | League of Legends | 4 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `riftbound-content-v1` | Riftbound | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `spectator-tft-v5` | Teamfight Tactics | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `spectator-v5` | League of Legends | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `summoner-v4` | League of Legends | 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tft-league-v1` | Teamfight Tactics | 6 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tft-match-v1` | Teamfight Tactics | 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tft-status-v1` | Teamfight Tactics | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tft-summoner-v1` | Teamfight Tactics | 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tournament-stub-v5` | League of Legends | 5 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `tournament-v5` | League of Legends | 7 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-console-match-v1` | Valorant | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-console-ranked-v1` | Valorant | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-content-v1` | Valorant | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-match-v1` | Valorant | 3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-ranked-v1` | Valorant | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `val-status-v1` | Valorant | 1 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
 ## Disclaimer
 

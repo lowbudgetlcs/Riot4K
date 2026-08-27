@@ -1,0 +1,78 @@
+name: Schema sync
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily, after riotapi-schema's 00:58 UTC deploy.
+    - cron: "30 2 * * *"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    name: Regenerate from riotapi-schema
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - name: Fetch upstream schema
+      id: fetch
+      run: |
+        base="http://www.mingweisamuel.com/riotapi-schema"
+        upstream=$(curl -fsSL "$base/hash.txt" | tr -d '[:space:]')
+        current=$(tr -d '[:space:]' < schema/hash.txt)
+        echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+        if [ "$upstream" = "$current" ]; then
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          echo "Schema unchanged ($current)"
+          exit 0
+        fi
+        for f in openapi-3.0.0.json routesTable.json hash.txt \
+                 enums/seasons.json enums/queues.json enums/queueTypes.json \
+                 enums/gameTypes.json enums/gameModes.json enums/maps.json; do
+          curl -fsSL "$base/$f" -o "schema/$f"
+        done
+        echo "changed=true" >> "$GITHUB_OUTPUT"
+    - name: Set up JDK 21
+      if: steps.fetch.outputs.changed == 'true'
+      uses: actions/setup-java@v5
+      with:
+        java-version: '21'
+        distribution: 'temurin'
+    - name: Set up Gradle
+      if: steps.fetch.outputs.changed == 'true'
+      uses: gradle/actions/setup-gradle@v4
+    - name: Regenerate and verify
+      if: steps.fetch.outputs.changed == 'true'
+      run: |
+        ./gradlew generateRiotApi
+        ./gradlew apiDump
+        ./gradlew :riot4k-core:jvmTest :riot4k-api:jvmTest :riot4k-api:compileKotlinJs detekt
+    - name: Summarize API changes
+      if: steps.fetch.outputs.changed == 'true'
+      id: summary
+      run: |
+        {
+          echo "body<<EOF"
+          echo "Automated regeneration from [riotapi-schema](https://github.com/MingweiSamuel/riotapi-schema) \`${{ steps.fetch.outputs.upstream }}\`."
+          echo
+          echo "### Public API changes"
+          echo '```diff'
+          git diff -- '*/api/jvm/*.api' | grep -E '^[+-]' | grep -vE '^(\+\+\+|---)' | head -200
+          echo '```'
+          echo "EOF"
+        } >> "$GITHUB_OUTPUT"
+    - name: Open pull request
+      if: steps.fetch.outputs.changed == 'true'
+      uses: peter-evans/create-pull-request@v7
+      with:
+        # A PAT (or app token) so the PR triggers the Build workflow; the default
+        # GITHUB_TOKEN deliberately does not. Falls back to GITHUB_TOKEN if unset.
+        token: ${{ secrets.SCHEMA_SYNC_TOKEN || github.token }}
+        branch: schema-sync
+        title: "Sync generated API with riotapi-schema ${{ steps.fetch.outputs.upstream }}"
+        commit-message: "sync generated API with riotapi-schema ${{ steps.fetch.outputs.upstream }}"
+        body: ${{ steps.summary.outputs.body }}
+        labels: schema-sync
+        delete-branch: true
