@@ -21,8 +21,12 @@ export class TftMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-match-v1/GET_getMatchIdsByPUUID)
    */
-  getMatchIdsByPUUID(route: RegionalRoute, puuid: string, start?: number, endTime?: number, startTime?: number, count?: number): Promise<RiotResult<string[]>> {
-    return invoke(this.raw, "getMatchIdsByPUUID", route, puuid, start, endTime, startTime, count);
+  getMatchIdsByPUUID(
+    route: RegionalRoute,
+    puuid: string,
+    options: { start?: number; endTime?: number; startTime?: number; count?: number } = {},
+  ): Promise<RiotResult<string[]>> {
+    return invoke(this.raw, "getMatchIdsByPUUID", route, puuid, options.start, options.endTime, options.startTime, options.count);
   }
 
   /**
@@ -34,7 +38,10 @@ export class TftMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-match-v1/GET_getMatch)
    */
-  getMatch(route: RegionalRoute, matchId: string): Promise<RiotResult<MatchDto>> {
+  getMatch(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchDto>> {
     return invoke(this.raw, "getMatch", route, matchId);
   }
 }

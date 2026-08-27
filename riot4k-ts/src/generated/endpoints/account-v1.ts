@@ -16,7 +16,10 @@ export class AccountV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#account-v1/GET_getByPuuid)
    */
-  getByPuuid(route: RegionalRoute, puuid: string): Promise<RiotResult<AccountDto>> {
+  getByPuuid(
+    route: RegionalRoute,
+    puuid: string,
+  ): Promise<RiotResult<AccountDto>> {
     return invoke(this.raw, "getByPuuid", route, puuid);
   }
 
@@ -32,7 +35,11 @@ export class AccountV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#account-v1/GET_getByRiotId)
    */
-  getByRiotId(route: RegionalRoute, gameName: string, tagLine: string): Promise<RiotResult<AccountDto>> {
+  getByRiotId(
+    route: RegionalRoute,
+    gameName: string,
+    tagLine: string,
+  ): Promise<RiotResult<AccountDto>> {
     return invoke(this.raw, "getByRiotId", route, gameName, tagLine);
   }
 
@@ -43,7 +50,9 @@ export class AccountV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#account-v1/GET_getByAccessToken)
    */
-  getByAccessToken(route: RegionalRoute): Promise<RiotResult<AccountDto>> {
+  getByAccessToken(
+    route: RegionalRoute,
+  ): Promise<RiotResult<AccountDto>> {
     return invoke(this.raw, "getByAccessToken", route);
   }
 
@@ -58,7 +67,11 @@ export class AccountV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#account-v1/GET_getActiveShard)
    */
-  getActiveShard(route: RegionalRoute, game: string, puuid: string): Promise<RiotResult<ActiveShardDto>> {
+  getActiveShard(
+    route: RegionalRoute,
+    game: string,
+    puuid: string,
+  ): Promise<RiotResult<ActiveShardDto>> {
     return invoke(this.raw, "getActiveShard", route, game, puuid);
   }
 
@@ -71,7 +84,11 @@ export class AccountV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#account-v1/GET_getActiveRegion)
    */
-  getActiveRegion(route: RegionalRoute, game: string, puuid: string): Promise<RiotResult<AccountRegionDTO>> {
+  getActiveRegion(
+    route: RegionalRoute,
+    game: string,
+    puuid: string,
+  ): Promise<RiotResult<AccountRegionDTO>> {
     return invoke(this.raw, "getActiveRegion", route, game, puuid);
   }
 }

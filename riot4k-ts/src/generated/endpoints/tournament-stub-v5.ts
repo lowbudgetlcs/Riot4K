@@ -19,8 +19,13 @@ export class TournamentStubV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tournament-stub-v5/POST_createTournamentCode)
    */
-  createTournamentCode(route: RegionalRoute, body: TournamentCodeParametersV5, tournamentId: number, count?: number): Promise<RiotResult<string[]>> {
-    return invoke(this.raw, "createTournamentCode", route, body, tournamentId, count);
+  createTournamentCode(
+    route: RegionalRoute,
+    body: TournamentCodeParametersV5,
+    tournamentId: number,
+    options: { count?: number } = {},
+  ): Promise<RiotResult<string[]>> {
+    return invoke(this.raw, "createTournamentCode", route, body, tournamentId, options.count);
   }
 
   /**
@@ -32,7 +37,10 @@ export class TournamentStubV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tournament-stub-v5/GET_getTournamentCode)
    */
-  getTournamentCode(route: RegionalRoute, tournamentCode: string): Promise<RiotResult<TournamentCodeV5DTO>> {
+  getTournamentCode(
+    route: RegionalRoute,
+    tournamentCode: string,
+  ): Promise<RiotResult<TournamentCodeV5DTO>> {
     return invoke(this.raw, "getTournamentCode", route, tournamentCode);
   }
 
@@ -45,7 +53,10 @@ export class TournamentStubV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tournament-stub-v5/GET_getLobbyEventsByCode)
    */
-  getLobbyEventsByCode(route: RegionalRoute, tournamentCode: string): Promise<RiotResult<LobbyEventV5DTOWrapper>> {
+  getLobbyEventsByCode(
+    route: RegionalRoute,
+    tournamentCode: string,
+  ): Promise<RiotResult<LobbyEventV5DTOWrapper>> {
     return invoke(this.raw, "getLobbyEventsByCode", route, tournamentCode);
   }
 
@@ -60,7 +71,10 @@ export class TournamentStubV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tournament-stub-v5/POST_registerProviderData)
    */
-  registerProviderData(route: RegionalRoute, body: ProviderRegistrationParametersV5): Promise<RiotResult<number>> {
+  registerProviderData(
+    route: RegionalRoute,
+    body: ProviderRegistrationParametersV5,
+  ): Promise<RiotResult<number>> {
     return invoke(this.raw, "registerProviderData", route, body);
   }
 
@@ -71,7 +85,10 @@ export class TournamentStubV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tournament-stub-v5/POST_registerTournament)
    */
-  registerTournament(route: RegionalRoute, body: TournamentRegistrationParametersV5): Promise<RiotResult<number>> {
+  registerTournament(
+    route: RegionalRoute,
+    body: TournamentRegistrationParametersV5,
+  ): Promise<RiotResult<number>> {
     return invoke(this.raw, "registerTournament", route, body);
   }
 }

@@ -16,7 +16,9 @@ export class LorDeckV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-deck-v1/GET_getDecks)
    */
-  getDecks(route: RegionalRoute): Promise<RiotResult<DeckDto[]>> {
+  getDecks(
+    route: RegionalRoute,
+  ): Promise<RiotResult<DeckDto[]>> {
     return invoke(this.raw, "getDecks", route);
   }
 
@@ -27,7 +29,10 @@ export class LorDeckV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-deck-v1/POST_createDeck)
    */
-  createDeck(route: RegionalRoute, body: NewDeckDto): Promise<RiotResult<string>> {
+  createDeck(
+    route: RegionalRoute,
+    body: NewDeckDto,
+  ): Promise<RiotResult<string>> {
     return invoke(this.raw, "createDeck", route, body);
   }
 }

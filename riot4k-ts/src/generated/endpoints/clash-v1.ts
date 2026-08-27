@@ -20,7 +20,10 @@ export class ClashV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#clash-v1/GET_getPlayersByPUUID)
    */
-  getPlayersByPUUID(route: PlatformRoute, puuid: string): Promise<RiotResult<PlayerDto[]>> {
+  getPlayersByPUUID(
+    route: PlatformRoute,
+    puuid: string,
+  ): Promise<RiotResult<PlayerDto[]>> {
     return invoke(this.raw, "getPlayersByPUUID", route, puuid);
   }
 
@@ -33,7 +36,10 @@ export class ClashV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#clash-v1/GET_getTeamById)
    */
-  getTeamById(route: PlatformRoute, teamId: string): Promise<RiotResult<TeamDto>> {
+  getTeamById(
+    route: PlatformRoute,
+    teamId: string,
+  ): Promise<RiotResult<TeamDto>> {
     return invoke(this.raw, "getTeamById", route, teamId);
   }
 
@@ -44,7 +50,9 @@ export class ClashV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#clash-v1/GET_getTournaments)
    */
-  getTournaments(route: PlatformRoute): Promise<RiotResult<TournamentDto[]>> {
+  getTournaments(
+    route: PlatformRoute,
+  ): Promise<RiotResult<TournamentDto[]>> {
     return invoke(this.raw, "getTournaments", route);
   }
 
@@ -57,7 +65,10 @@ export class ClashV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#clash-v1/GET_getTournamentByTeam)
    */
-  getTournamentByTeam(route: PlatformRoute, teamId: string): Promise<RiotResult<TournamentDto>> {
+  getTournamentByTeam(
+    route: PlatformRoute,
+    teamId: string,
+  ): Promise<RiotResult<TournamentDto>> {
     return invoke(this.raw, "getTournamentByTeam", route, teamId);
   }
 
@@ -70,7 +81,10 @@ export class ClashV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#clash-v1/GET_getTournamentById)
    */
-  getTournamentById(route: PlatformRoute, tournamentId: number): Promise<RiotResult<TournamentDto>> {
+  getTournamentById(
+    route: PlatformRoute,
+    tournamentId: number,
+  ): Promise<RiotResult<TournamentDto>> {
     return invoke(this.raw, "getTournamentById", route, tournamentId);
   }
 }

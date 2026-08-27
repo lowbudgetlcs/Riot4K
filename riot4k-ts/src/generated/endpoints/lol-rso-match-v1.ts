@@ -23,8 +23,11 @@ export class LolRsoMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-rso-match-v1/GET_getMatchIds)
    */
-  getMatchIds(route: RegionalRoute, count?: number, start?: number, type?: string, queue?: number, endTime?: number, startTime?: number): Promise<RiotResult<string[]>> {
-    return invoke(this.raw, "getMatchIds", route, count, start, type, queue, endTime, startTime);
+  getMatchIds(
+    route: RegionalRoute,
+    options: { count?: number; start?: number; type?: string; queue?: number; endTime?: number; startTime?: number } = {},
+  ): Promise<RiotResult<string[]>> {
+    return invoke(this.raw, "getMatchIds", route, options.count, options.start, options.type, options.queue, options.endTime, options.startTime);
   }
 
   /**
@@ -34,7 +37,10 @@ export class LolRsoMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-rso-match-v1/GET_getMatch)
    */
-  getMatch(route: RegionalRoute, matchId: string): Promise<RiotResult<MatchV5Models.MatchDto>> {
+  getMatch(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchV5Models.MatchDto>> {
     return invoke(this.raw, "getMatch", route, matchId);
   }
 
@@ -45,7 +51,10 @@ export class LolRsoMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-rso-match-v1/GET_getTimeline)
    */
-  getTimeline(route: RegionalRoute, matchId: string): Promise<RiotResult<MatchV5Models.TimelineDto>> {
+  getTimeline(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchV5Models.TimelineDto>> {
     return invoke(this.raw, "getTimeline", route, matchId);
   }
 }

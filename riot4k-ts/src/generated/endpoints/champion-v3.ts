@@ -16,7 +16,9 @@ export class ChampionV3 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#champion-v3/GET_getChampionInfo)
    */
-  getChampionInfo(route: PlatformRoute): Promise<RiotResult<ChampionInfo>> {
+  getChampionInfo(
+    route: PlatformRoute,
+  ): Promise<RiotResult<ChampionInfo>> {
     return invoke(this.raw, "getChampionInfo", route);
   }
 }

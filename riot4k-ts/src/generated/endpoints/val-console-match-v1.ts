@@ -18,7 +18,10 @@ export class ValConsoleMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-console-match-v1/GET_getMatch)
    */
-  getMatch(route: ValPlatformRoute, matchId: string): Promise<RiotResult<MatchDto>> {
+  getMatch(
+    route: ValPlatformRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchDto>> {
     return invoke(this.raw, "getMatch", route, matchId);
   }
 
@@ -31,7 +34,11 @@ export class ValConsoleMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-console-match-v1/GET_getMatchlist)
    */
-  getMatchlist(route: ValPlatformRoute, puuid: string, platformType: string): Promise<RiotResult<MatchlistDto>> {
+  getMatchlist(
+    route: ValPlatformRoute,
+    puuid: string,
+    platformType: string,
+  ): Promise<RiotResult<MatchlistDto>> {
     return invoke(this.raw, "getMatchlist", route, puuid, platformType);
   }
 
@@ -48,7 +55,10 @@ export class ValConsoleMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-console-match-v1/GET_getRecent)
    */
-  getRecent(route: ValPlatformRoute, queue: string): Promise<RiotResult<RecentMatchesDto>> {
+  getRecent(
+    route: ValPlatformRoute,
+    queue: string,
+  ): Promise<RiotResult<RecentMatchesDto>> {
     return invoke(this.raw, "getRecent", route, queue);
   }
 }

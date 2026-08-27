@@ -16,7 +16,9 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getAllChallengeConfigs)
    */
-  getAllChallengeConfigs(route: PlatformRoute): Promise<RiotResult<ChallengeConfigInfoDto[]>> {
+  getAllChallengeConfigs(
+    route: PlatformRoute,
+  ): Promise<RiotResult<ChallengeConfigInfoDto[]>> {
     return invoke(this.raw, "getAllChallengeConfigs", route);
   }
 
@@ -27,7 +29,9 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getAllChallengePercentiles)
    */
-  getAllChallengePercentiles(route: PlatformRoute): Promise<RiotResult<Record<string, Record<string, number>>>> {
+  getAllChallengePercentiles(
+    route: PlatformRoute,
+  ): Promise<RiotResult<Record<string, Record<string, number>>>> {
     return invoke(this.raw, "getAllChallengePercentiles", route);
   }
 
@@ -40,7 +44,10 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getChallengeConfigs)
    */
-  getChallengeConfigs(route: PlatformRoute, challengeId: number): Promise<RiotResult<ChallengeConfigInfoDto>> {
+  getChallengeConfigs(
+    route: PlatformRoute,
+    challengeId: number,
+  ): Promise<RiotResult<ChallengeConfigInfoDto>> {
     return invoke(this.raw, "getChallengeConfigs", route, challengeId);
   }
 
@@ -55,8 +62,13 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getChallengeLeaderboards)
    */
-  getChallengeLeaderboards(route: PlatformRoute, challengeId: number, level: string, limit?: number): Promise<RiotResult<ApexPlayerInfoDto[]>> {
-    return invoke(this.raw, "getChallengeLeaderboards", route, challengeId, level, limit);
+  getChallengeLeaderboards(
+    route: PlatformRoute,
+    challengeId: number,
+    level: string,
+    options: { limit?: number } = {},
+  ): Promise<RiotResult<ApexPlayerInfoDto[]>> {
+    return invoke(this.raw, "getChallengeLeaderboards", route, challengeId, level, options.limit);
   }
 
   /**
@@ -68,7 +80,10 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getChallengePercentiles)
    */
-  getChallengePercentiles(route: PlatformRoute, challengeId: number): Promise<RiotResult<Record<string, number>>> {
+  getChallengePercentiles(
+    route: PlatformRoute,
+    challengeId: number,
+  ): Promise<RiotResult<Record<string, number>>> {
     return invoke(this.raw, "getChallengePercentiles", route, challengeId);
   }
 
@@ -79,7 +94,10 @@ export class LolChallengesV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lol-challenges-v1/GET_getPlayerData)
    */
-  getPlayerData(route: PlatformRoute, puuid: string): Promise<RiotResult<PlayerInfoDto>> {
+  getPlayerData(
+    route: PlatformRoute,
+    puuid: string,
+  ): Promise<RiotResult<PlayerInfoDto>> {
     return invoke(this.raw, "getPlayerData", route, puuid);
   }
 }

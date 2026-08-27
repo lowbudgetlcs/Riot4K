@@ -16,7 +16,10 @@ export class ValContentV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-content-v1/GET_getContent)
    */
-  getContent(route: ValPlatformRoute, locale?: string): Promise<RiotResult<ContentDto>> {
-    return invoke(this.raw, "getContent", route, locale);
+  getContent(
+    route: ValPlatformRoute,
+    options: { locale?: string } = {},
+  ): Promise<RiotResult<ContentDto>> {
+    return invoke(this.raw, "getContent", route, options.locale);
   }
 }

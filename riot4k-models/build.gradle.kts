@@ -54,3 +54,9 @@ kotlin {
 
     explicitApi()
 }
+
+tasks.named<Jar>("jvmJar") {
+    manifest {
+        attributes("Automatic-Module-Name" to "com.lowbudgetlcs.riot4k.models")
+    }
+}

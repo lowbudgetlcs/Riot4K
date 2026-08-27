@@ -51,7 +51,7 @@ class GeneratorTest {
         assertContains(js, "startTime?.toLong()")
         val ts = emitTypeScript(schema)
         val endpoint = ts.getValue("endpoints/match-v5.ts")
-        assertContains(endpoint, "startTime?: number")
+        assertContains(endpoint, "options: { startTime?: number;")
         assertContains(endpoint, "Promise<RiotResult<string[]>>")
         assertTrue(ts.getValue("models/match-v5.ts").contains("export interface MatchDto {"))
     }

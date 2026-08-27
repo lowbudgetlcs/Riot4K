@@ -16,7 +16,9 @@ export class LorStatusV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-status-v1/GET_getPlatformData)
    */
-  getPlatformData(route: RegionalRoute): Promise<RiotResult<PlatformDataDto>> {
+  getPlatformData(
+    route: RegionalRoute,
+  ): Promise<RiotResult<PlatformDataDto>> {
     return invoke(this.raw, "getPlatformData", route);
   }
 }

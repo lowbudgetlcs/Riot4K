@@ -45,12 +45,16 @@ private fun emitTsModels(endpoint: Endpoint): String = buildString {
     }
 }
 
-private fun Operation.tsParams(): List<Triple<String, String, Boolean>> {
-    val path = pathParams.map { Triple(kotlinPropertyName(it.name), it.type.tsIn(endpoint), true) }
-    val body = body?.let { listOf(Triple("body", it.tsIn(endpoint), true)) }.orEmpty()
-    val query = queryParams.sortedByDescending { it.required }
-        .map { Triple(kotlinPropertyName(it.name), it.type.tsIn(endpoint), it.required) }
-    return path + body + query
+private data class TsParam(val name: String, val type: String, val required: Boolean, val description: String?)
+
+/** Positional parameters, then the optional query parameters grouped into an `options` object. */
+private fun Operation.tsParams(): Pair<List<TsParam>, List<TsParam>> {
+    val path = pathParams.map { TsParam(kotlinPropertyName(it.name), it.type.tsIn(endpoint), true, it.description) }
+    val body = body?.let { listOf(TsParam("body", it.tsIn(endpoint), true, null)) }.orEmpty()
+    val (required, optional) = queryParams.partition { it.required }
+    val requiredQuery = required.map { TsParam(kotlinPropertyName(it.name), it.type.tsIn(endpoint), true, it.description) }
+    val options = optional.map { TsParam(kotlinPropertyName(it.name), it.type.tsIn(endpoint), false, it.description) }
+    return (path + body + requiredQuery) to options
 }
 
 private fun emitTsEndpoint(endpoint: Endpoint): String = buildString {
@@ -83,10 +87,17 @@ private fun emitTsEndpoint(endpoint: Endpoint): String = buildString {
         if (op.nullable404) lines += listOf("", "Resolves to `{ type: \"notFound\" }` when the resource does not exist.")
         if (op.docsUrl != null) lines += listOf("", "[Official API Reference](${op.docsUrl})")
         append(tsDoc(*lines.toTypedArray(), indent = "  "))
-        val params = op.tsParams()
-        val signature = (listOf("route: ${op.route.kotlinType}") + params.map { (n, t, req) -> "$n${if (req) "" else "?"}: $t" })
-        appendLine("  ${op.name}(${signature.joinToString(", ")}): Promise<RiotResult<${op.response?.tsIn(endpoint.name) ?: "void"}>> {")
-        appendLine("    return invoke(this.raw, \"${op.name}\", ${(listOf("route") + params.map { it.first }).joinToString(", ")});")
+        val (positional, options) = op.tsParams()
+        val signature = mutableListOf("route: ${op.route.kotlinType}")
+        positional.forEach { signature += "${it.name}: ${it.type}" }
+        if (options.isNotEmpty()) {
+            signature += "options: { ${options.joinToString("; ") { "${it.name}?: ${it.type}" }} } = {}"
+        }
+        val args = listOf("route") + positional.map { it.name } + options.map { "options.${it.name}" }
+        appendLine("  ${op.name}(")
+        signature.forEach { appendLine("    $it,") }
+        appendLine("  ): Promise<RiotResult<${op.response?.tsIn(endpoint.name) ?: "void"}>> {")
+        appendLine("    return invoke(this.raw, \"${op.name}\", ${args.joinToString(", ")});")
         appendLine("  }")
     }
     appendLine("}")

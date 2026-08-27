@@ -22,7 +22,11 @@ export class ValRankedV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-ranked-v1/GET_getLeaderboard)
    */
-  getLeaderboard(route: ValPlatformRoute, actId: string, size?: number, startIndex?: number): Promise<RiotResult<LeaderboardDto>> {
-    return invoke(this.raw, "getLeaderboard", route, actId, size, startIndex);
+  getLeaderboard(
+    route: ValPlatformRoute,
+    actId: string,
+    options: { size?: number; startIndex?: number } = {},
+  ): Promise<RiotResult<LeaderboardDto>> {
+    return invoke(this.raw, "getLeaderboard", route, actId, options.size, options.startIndex);
   }
 }

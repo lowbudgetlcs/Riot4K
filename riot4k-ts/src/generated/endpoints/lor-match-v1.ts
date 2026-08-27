@@ -16,7 +16,10 @@ export class LorMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-match-v1/GET_getMatchIdsByPUUID)
    */
-  getMatchIdsByPUUID(route: RegionalRoute, puuid: string): Promise<RiotResult<string[]>> {
+  getMatchIdsByPUUID(
+    route: RegionalRoute,
+    puuid: string,
+  ): Promise<RiotResult<string[]>> {
     return invoke(this.raw, "getMatchIdsByPUUID", route, puuid);
   }
 
@@ -27,7 +30,10 @@ export class LorMatchV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-match-v1/GET_getMatch)
    */
-  getMatch(route: RegionalRoute, matchId: string): Promise<RiotResult<MatchDto>> {
+  getMatch(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchDto>> {
     return invoke(this.raw, "getMatch", route, matchId);
   }
 }

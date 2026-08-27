@@ -16,7 +16,9 @@ export class TftStatusV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-status-v1/GET_getPlatformData)
    */
-  getPlatformData(route: PlatformRoute): Promise<RiotResult<PlatformDataDto>> {
+  getPlatformData(
+    route: PlatformRoute,
+  ): Promise<RiotResult<PlatformDataDto>> {
     return invoke(this.raw, "getPlatformData", route);
   }
 }

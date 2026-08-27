@@ -16,7 +16,10 @@ export class ChampionMasteryV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#champion-mastery-v4/GET_getAllChampionMasteriesByPUUID)
    */
-  getAllChampionMasteriesByPUUID(route: PlatformRoute, encryptedPUUID: string): Promise<RiotResult<ChampionMasteryDto[]>> {
+  getAllChampionMasteriesByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+  ): Promise<RiotResult<ChampionMasteryDto[]>> {
     return invoke(this.raw, "getAllChampionMasteriesByPUUID", route, encryptedPUUID);
   }
 
@@ -29,7 +32,11 @@ export class ChampionMasteryV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#champion-mastery-v4/GET_getChampionMasteryByPUUID)
    */
-  getChampionMasteryByPUUID(route: PlatformRoute, encryptedPUUID: string, championId: number): Promise<RiotResult<ChampionMasteryDto>> {
+  getChampionMasteryByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+    championId: number,
+  ): Promise<RiotResult<ChampionMasteryDto>> {
     return invoke(this.raw, "getChampionMasteryByPUUID", route, encryptedPUUID, championId);
   }
 
@@ -42,8 +49,12 @@ export class ChampionMasteryV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#champion-mastery-v4/GET_getTopChampionMasteriesByPUUID)
    */
-  getTopChampionMasteriesByPUUID(route: PlatformRoute, encryptedPUUID: string, count?: number): Promise<RiotResult<ChampionMasteryDto[]>> {
-    return invoke(this.raw, "getTopChampionMasteriesByPUUID", route, encryptedPUUID, count);
+  getTopChampionMasteriesByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+    options: { count?: number } = {},
+  ): Promise<RiotResult<ChampionMasteryDto[]>> {
+    return invoke(this.raw, "getTopChampionMasteriesByPUUID", route, encryptedPUUID, options.count);
   }
 
   /**
@@ -53,7 +64,10 @@ export class ChampionMasteryV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#champion-mastery-v4/GET_getChampionMasteryScoreByPUUID)
    */
-  getChampionMasteryScoreByPUUID(route: PlatformRoute, encryptedPUUID: string): Promise<RiotResult<number>> {
+  getChampionMasteryScoreByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+  ): Promise<RiotResult<number>> {
     return invoke(this.raw, "getChampionMasteryScoreByPUUID", route, encryptedPUUID);
   }
 }

@@ -1,3 +1,11 @@
+public final class com/lowbudgetlcs/riot4k/api/PagingKt {
+	public static final field MAX_MATCH_ID_PAGE I
+	public static final fun matchIdsFlow (Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;I)Lkotlinx/coroutines/flow/Flow;
+	public static final fun matchIdsFlow (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;I)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun matchIdsFlow$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/MatchV5;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;Ljava/lang/Integer;Ljava/lang/String;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+	public static synthetic fun matchIdsFlow$default (Lcom/lowbudgetlcs/riot4k/api/endpoints/TftMatchV1;Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;Ljava/lang/String;Ljava/lang/Long;Ljava/lang/Long;IILjava/lang/Object;)Lkotlinx/coroutines/flow/Flow;
+}
+
 public final class com/lowbudgetlcs/riot4k/api/Riot4K {
 	public static final field Companion Lcom/lowbudgetlcs/riot4k/api/Riot4K$Companion;
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/RiotHttpClient;)V

@@ -16,7 +16,9 @@ export class LorInventoryV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-inventory-v1/GET_getCards)
    */
-  getCards(route: RegionalRoute): Promise<RiotResult<CardDto[]>> {
+  getCards(
+    route: RegionalRoute,
+  ): Promise<RiotResult<CardDto[]>> {
     return invoke(this.raw, "getCards", route);
   }
 }

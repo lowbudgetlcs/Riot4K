@@ -23,7 +23,13 @@ export class LeagueExpV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-exp-v4/GET_getLeagueEntries)
    */
-  getLeagueEntries(route: PlatformRoute, queue: string, tier: string, division: string, page?: number): Promise<RiotResult<LeagueEntryDTO[]>> {
-    return invoke(this.raw, "getLeagueEntries", route, queue, tier, division, page);
+  getLeagueEntries(
+    route: PlatformRoute,
+    queue: string,
+    tier: string,
+    division: string,
+    options: { page?: number } = {},
+  ): Promise<RiotResult<LeagueEntryDTO[]>> {
+    return invoke(this.raw, "getLeagueEntries", route, queue, tier, division, options.page);
   }
 }

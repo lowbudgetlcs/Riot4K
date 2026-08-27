@@ -65,7 +65,7 @@ test("invalid routes reject the promise", async () => {
 });
 
 test("query parameters reach the server and arrays decode as arrays", async () => {
-  const ids = unwrap(await riot4k.matchV5().getMatchIdsByPUUID("ASIA", "p-1", undefined, undefined, undefined, undefined, undefined, 2));
+  const ids = unwrap(await riot4k.matchV5().getMatchIdsByPUUID("ASIA", "p-1", { count: 2 }));
   expect(Array.isArray(ids)).toBe(true);
   expect(ids).toEqual(["KR_7000000001", "KR_7000000002"]);
 });

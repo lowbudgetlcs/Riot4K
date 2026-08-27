@@ -16,7 +16,10 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getLeagueEntriesByPUUID)
    */
-  getLeagueEntriesByPUUID(route: PlatformRoute, puuid: string): Promise<RiotResult<LeagueEntryDTO[]>> {
+  getLeagueEntriesByPUUID(
+    route: PlatformRoute,
+    puuid: string,
+  ): Promise<RiotResult<LeagueEntryDTO[]>> {
     return invoke(this.raw, "getLeagueEntriesByPUUID", route, puuid);
   }
 
@@ -29,8 +32,11 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getChallengerLeague)
    */
-  getChallengerLeague(route: PlatformRoute, queue?: string): Promise<RiotResult<LeagueListDTO>> {
-    return invoke(this.raw, "getChallengerLeague", route, queue);
+  getChallengerLeague(
+    route: PlatformRoute,
+    options: { queue?: string } = {},
+  ): Promise<RiotResult<LeagueListDTO>> {
+    return invoke(this.raw, "getChallengerLeague", route, options.queue);
   }
 
   /**
@@ -45,8 +51,13 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getLeagueEntries)
    */
-  getLeagueEntries(route: PlatformRoute, tier: string, division: string, queue?: string, page?: number): Promise<RiotResult<LeagueEntryDTO[]>> {
-    return invoke(this.raw, "getLeagueEntries", route, tier, division, queue, page);
+  getLeagueEntries(
+    route: PlatformRoute,
+    tier: string,
+    division: string,
+    options: { queue?: string; page?: number } = {},
+  ): Promise<RiotResult<LeagueEntryDTO[]>> {
+    return invoke(this.raw, "getLeagueEntries", route, tier, division, options.queue, options.page);
   }
 
   /**
@@ -58,8 +69,11 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getGrandmasterLeague)
    */
-  getGrandmasterLeague(route: PlatformRoute, queue?: string): Promise<RiotResult<LeagueListDTO>> {
-    return invoke(this.raw, "getGrandmasterLeague", route, queue);
+  getGrandmasterLeague(
+    route: PlatformRoute,
+    options: { queue?: string } = {},
+  ): Promise<RiotResult<LeagueListDTO>> {
+    return invoke(this.raw, "getGrandmasterLeague", route, options.queue);
   }
 
   /**
@@ -71,8 +85,11 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getMasterLeague)
    */
-  getMasterLeague(route: PlatformRoute, queue?: string): Promise<RiotResult<LeagueListDTO>> {
-    return invoke(this.raw, "getMasterLeague", route, queue);
+  getMasterLeague(
+    route: PlatformRoute,
+    options: { queue?: string } = {},
+  ): Promise<RiotResult<LeagueListDTO>> {
+    return invoke(this.raw, "getMasterLeague", route, options.queue);
   }
 
   /**
@@ -84,7 +101,10 @@ export class TftLeagueV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#tft-league-v1/GET_getTopRatedLadder)
    */
-  getTopRatedLadder(route: PlatformRoute, queue: string): Promise<RiotResult<TopRatedLadderEntryDto[]>> {
+  getTopRatedLadder(
+    route: PlatformRoute,
+    queue: string,
+  ): Promise<RiotResult<TopRatedLadderEntryDto[]>> {
     return invoke(this.raw, "getTopRatedLadder", route, queue);
   }
 }

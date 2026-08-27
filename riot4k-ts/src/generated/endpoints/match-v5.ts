@@ -23,8 +23,12 @@ export class MatchV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#match-v5/GET_getMatchIdsByPUUID)
    */
-  getMatchIdsByPUUID(route: RegionalRoute, puuid: string, startTime?: number, endTime?: number, queue?: number, type?: string, start?: number, count?: number): Promise<RiotResult<string[]>> {
-    return invoke(this.raw, "getMatchIdsByPUUID", route, puuid, startTime, endTime, queue, type, start, count);
+  getMatchIdsByPUUID(
+    route: RegionalRoute,
+    puuid: string,
+    options: { startTime?: number; endTime?: number; queue?: number; type?: string; start?: number; count?: number } = {},
+  ): Promise<RiotResult<string[]>> {
+    return invoke(this.raw, "getMatchIdsByPUUID", route, puuid, options.startTime, options.endTime, options.queue, options.type, options.start, options.count);
   }
 
   /**
@@ -34,7 +38,10 @@ export class MatchV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#match-v5/GET_getReplay)
    */
-  getReplay(route: RegionalRoute, puuid: string): Promise<RiotResult<ReplayDTO>> {
+  getReplay(
+    route: RegionalRoute,
+    puuid: string,
+  ): Promise<RiotResult<ReplayDTO>> {
     return invoke(this.raw, "getReplay", route, puuid);
   }
 
@@ -47,7 +54,10 @@ export class MatchV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#match-v5/GET_getMatch)
    */
-  getMatch(route: RegionalRoute, matchId: string): Promise<RiotResult<MatchDto>> {
+  getMatch(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<MatchDto>> {
     return invoke(this.raw, "getMatch", route, matchId);
   }
 
@@ -60,7 +70,10 @@ export class MatchV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#match-v5/GET_getTimeline)
    */
-  getTimeline(route: RegionalRoute, matchId: string): Promise<RiotResult<TimelineDto>> {
+  getTimeline(
+    route: RegionalRoute,
+    matchId: string,
+  ): Promise<RiotResult<TimelineDto>> {
     return invoke(this.raw, "getTimeline", route, matchId);
   }
 }

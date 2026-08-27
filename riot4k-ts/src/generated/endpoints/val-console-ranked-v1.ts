@@ -23,7 +23,12 @@ export class ValConsoleRankedV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-console-ranked-v1/GET_getLeaderboard)
    */
-  getLeaderboard(route: ValPlatformRoute, actId: string, platformType: string, startIndex?: number, size?: number): Promise<RiotResult<LeaderboardDto>> {
-    return invoke(this.raw, "getLeaderboard", route, actId, platformType, startIndex, size);
+  getLeaderboard(
+    route: ValPlatformRoute,
+    actId: string,
+    platformType: string,
+    options: { startIndex?: number; size?: number } = {},
+  ): Promise<RiotResult<LeaderboardDto>> {
+    return invoke(this.raw, "getLeaderboard", route, actId, platformType, options.startIndex, options.size);
   }
 }

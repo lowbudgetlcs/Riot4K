@@ -20,7 +20,10 @@ export class SpectatorV5 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#spectator-v5/GET_getCurrentGameInfoByPuuid)
    */
-  getCurrentGameInfoByPuuid(route: PlatformRoute, encryptedPUUID: string): Promise<RiotResult<CurrentGameInfo>> {
+  getCurrentGameInfoByPuuid(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+  ): Promise<RiotResult<CurrentGameInfo>> {
     return invoke(this.raw, "getCurrentGameInfoByPuuid", route, encryptedPUUID);
   }
 }

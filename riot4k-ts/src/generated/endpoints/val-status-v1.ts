@@ -16,7 +16,9 @@ export class ValStatusV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#val-status-v1/GET_getPlatformData)
    */
-  getPlatformData(route: ValPlatformRoute): Promise<RiotResult<PlatformDataDto>> {
+  getPlatformData(
+    route: ValPlatformRoute,
+  ): Promise<RiotResult<PlatformDataDto>> {
     return invoke(this.raw, "getPlatformData", route);
   }
 }

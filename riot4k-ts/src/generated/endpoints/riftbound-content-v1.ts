@@ -18,7 +18,10 @@ export class RiftboundContentV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#riftbound-content-v1/GET_getContent)
    */
-  getContent(route: RegionalRoute, locale?: string): Promise<RiotResult<RiftboundContentDTO>> {
-    return invoke(this.raw, "getContent", route, locale);
+  getContent(
+    route: RegionalRoute,
+    options: { locale?: string } = {},
+  ): Promise<RiotResult<RiftboundContentDTO>> {
+    return invoke(this.raw, "getContent", route, options.locale);
   }
 }

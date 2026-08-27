@@ -20,7 +20,10 @@ export class SummonerV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#summoner-v4/GET_getByPUUID)
    */
-  getByPUUID(route: PlatformRoute, encryptedPUUID: string): Promise<RiotResult<SummonerDTO>> {
+  getByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+  ): Promise<RiotResult<SummonerDTO>> {
     return invoke(this.raw, "getByPUUID", route, encryptedPUUID);
   }
 
@@ -31,7 +34,9 @@ export class SummonerV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#summoner-v4/GET_getByAccessToken)
    */
-  getByAccessToken(route: PlatformRoute): Promise<RiotResult<SummonerDTO>> {
+  getByAccessToken(
+    route: PlatformRoute,
+  ): Promise<RiotResult<SummonerDTO>> {
     return invoke(this.raw, "getByAccessToken", route);
   }
 }

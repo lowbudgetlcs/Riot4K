@@ -16,7 +16,9 @@ export class LorRankedV1 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#lor-ranked-v1/GET_getLeaderboards)
    */
-  getLeaderboards(route: RegionalRoute): Promise<RiotResult<LeaderboardDto>> {
+  getLeaderboards(
+    route: RegionalRoute,
+  ): Promise<RiotResult<LeaderboardDto>> {
     return invoke(this.raw, "getLeaderboards", route);
   }
 }

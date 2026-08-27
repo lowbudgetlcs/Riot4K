@@ -18,7 +18,10 @@ export class LeagueV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-v4/GET_getChallengerLeague)
    */
-  getChallengerLeague(route: PlatformRoute, queue: string): Promise<RiotResult<LeagueListDTO>> {
+  getChallengerLeague(
+    route: PlatformRoute,
+    queue: string,
+  ): Promise<RiotResult<LeagueListDTO>> {
     return invoke(this.raw, "getChallengerLeague", route, queue);
   }
 
@@ -29,7 +32,10 @@ export class LeagueV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-v4/GET_getLeagueEntriesByPUUID)
    */
-  getLeagueEntriesByPUUID(route: PlatformRoute, encryptedPUUID: string): Promise<RiotResult<LeagueEntryDTO[]>> {
+  getLeagueEntriesByPUUID(
+    route: PlatformRoute,
+    encryptedPUUID: string,
+  ): Promise<RiotResult<LeagueEntryDTO[]>> {
     return invoke(this.raw, "getLeagueEntriesByPUUID", route, encryptedPUUID);
   }
 
@@ -47,8 +53,14 @@ export class LeagueV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-v4/GET_getLeagueEntries)
    */
-  getLeagueEntries(route: PlatformRoute, queue: string, tier: string, division: string, page?: number): Promise<RiotResult<LeagueEntryDTO[]>> {
-    return invoke(this.raw, "getLeagueEntries", route, queue, tier, division, page);
+  getLeagueEntries(
+    route: PlatformRoute,
+    queue: string,
+    tier: string,
+    division: string,
+    options: { page?: number } = {},
+  ): Promise<RiotResult<LeagueEntryDTO[]>> {
+    return invoke(this.raw, "getLeagueEntries", route, queue, tier, division, options.page);
   }
 
   /**
@@ -60,7 +72,10 @@ export class LeagueV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-v4/GET_getGrandmasterLeague)
    */
-  getGrandmasterLeague(route: PlatformRoute, queue: string): Promise<RiotResult<LeagueListDTO>> {
+  getGrandmasterLeague(
+    route: PlatformRoute,
+    queue: string,
+  ): Promise<RiotResult<LeagueListDTO>> {
     return invoke(this.raw, "getGrandmasterLeague", route, queue);
   }
 
@@ -73,7 +88,10 @@ export class LeagueV4 {
    *
    * [Official API Reference](https://developer.riotgames.com/api-methods/#league-v4/GET_getMasterLeague)
    */
-  getMasterLeague(route: PlatformRoute, queue: string): Promise<RiotResult<LeagueListDTO>> {
+  getMasterLeague(
+    route: PlatformRoute,
+    queue: string,
+  ): Promise<RiotResult<LeagueListDTO>> {
     return invoke(this.raw, "getMasterLeague", route, queue);
   }
 }
