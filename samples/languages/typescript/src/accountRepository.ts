@@ -1,4 +1,4 @@
-import { Riot4KJs } from "riot4k-api";
+import type { RegionalRoute, Riot4K } from "@lowbudgetlcs/riot4k";
 
 /** Application-level outcome of an account lookup. */
 export type AccountLookup =
@@ -11,29 +11,21 @@ export type AccountLookup =
  * states so the rest of the app never handles raw API types.
  */
 export class AccountRepository {
-  constructor(private readonly riot4k: Riot4KJs) {}
+  constructor(private readonly riot4k: Riot4K) {}
 
-  async lookup(route: string, gameName: string, tagLine: string): Promise<AccountLookup> {
+  async lookup(route: RegionalRoute, gameName: string, tagLine: string): Promise<AccountLookup> {
     const result = await this.riot4k.accountV1().getByRiotId(route, gameName, tagLine);
     switch (result.type) {
-      case "success": {
-        const account = result.account;
-        if (account == null) {
-          return { kind: "error", message: "success result without an account" };
-        }
+      case "success":
         return {
           kind: "found",
-          puuid: account.puuid,
-          riotId: `${account.gameName ?? gameName}#${account.tagLine ?? tagLine}`,
+          puuid: result.data.puuid,
+          riotId: `${result.data.gameName ?? gameName}#${result.data.tagLine ?? tagLine}`,
         };
-      }
       case "notFound":
         return { kind: "missing" };
-      default:
-        return {
-          kind: "error",
-          message: result.message ?? `request failed with status ${result.statusCode}`,
-        };
+      case "failure":
+        return { kind: "error", message: result.message };
     }
   }
 }

@@ -16,6 +16,12 @@ apiValidation {
     // the JVM/Android dumps in each module's api/ directory are the gate.
 }
 
+tasks.register("generateRiotApi") {
+    description = "Regenerates models, endpoints, language facades, and the README coverage table from schema/."
+    group = "build"
+    dependsOn(gradle.includedBuild("codegen").task(":run"))
+}
+
 dependencies {
     dokka(project(":riot4k-core"))
     dokka(project(":riot4k-models"))

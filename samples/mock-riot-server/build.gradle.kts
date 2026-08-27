@@ -6,6 +6,7 @@ plugins {
 dependencies {
     implementation(libs.ktor.server.core)
     implementation(libs.ktor.server.cio)
+    implementation(libs.kotlinx.serialization.json)
     runtimeOnly(libs.slf4j.simple)
 }
 

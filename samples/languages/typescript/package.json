@@ -4,7 +4,7 @@
   "type": "module",
   "description": "TypeScript consumer of the Riot4K SDK's JavaScript distribution",
   "dependencies": {
-    "riot4k-api": "file:../../../riot4k-api/build/dist/js/productionLibrary"
+    "@lowbudgetlcs/riot4k": "file:../../../riot4k-ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.1",

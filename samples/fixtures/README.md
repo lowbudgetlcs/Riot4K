@@ -23,6 +23,19 @@ The `gameName` path segment selects the scenario:
 Successful responses carry Riot-style rate-limit headers
 (`X-App-Rate-Limit: 20:1,100:120` and `X-Method-Rate-Limit: 2000:10`).
 
+Two further endpoints exercise query parameters and platform routing:
+
+```
+GET /lol/match/v5/matches/by-puuid/{puuid}/ids?count=N
+GET /lol/summoner/v4/summoners/by-puuid/{puuid}
+```
+
+| Request | Response |
+| ------- | -------- |
+| match ids, any puuid | `200` with `match-v5.match-ids.success.json`, truncated to `count` when given |
+| summoner, puuid `unknown` | `404` with `account-v1.by-riot-id.not-found.json` |
+| summoner, any other puuid | `200` with `summoner-v4.by-puuid.success.json`, `{puuid}` substituted |
+
 ## Minimum scenario coverage per language suite
 
 1. success — decoded body, `gameName`/`tagLine` echo back

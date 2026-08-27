@@ -1,16 +1,16 @@
 import { afterEach, beforeEach, expect, inject, test } from "vitest";
-import { Riot4KJs } from "riot4k-api";
+import { Riot4K } from "@lowbudgetlcs/riot4k";
 import { AccountRepository } from "../src/accountRepository.js";
 
 /**
  * Contract tests: the TypeScript binding exercised end-to-end through the real
  * npm distribution and Node HTTP engine against the shared mock Riot server.
  */
-let riot4k: Riot4KJs;
+let riot4k: Riot4K;
 let repository: AccountRepository;
 
 beforeEach(() => {
-  riot4k = new Riot4KJs("test-key", `http://127.0.0.1:${inject("mockPort")}`, 0);
+  riot4k = new Riot4K("test-key", { baseUrlTemplate: `http://127.0.0.1:${inject("mockPort")}`, maxRetries: 0 });
   repository = new AccountRepository(riot4k);
 });
 
@@ -39,8 +39,10 @@ test("API failure maps to a typed error with the status", async () => {
   }
 });
 
-test("raw facade result carries the tagged type discriminator", async () => {
+test("SDK result is a discriminated union with typed data", async () => {
   const result = await riot4k.accountV1().getByRiotId("AMERICAS", "Hide on bush", "KR1");
   expect(result.type).toBe("success");
-  expect(result.account?.gameName).toBe("Hide on bush");
+  if (result.type === "success") {
+    expect(result.data.gameName).toBe("Hide on bush");
+  }
 });

@@ -4,7 +4,7 @@ public final class com/lowbudgetlcs/riot4k/core/RiotHttpClient {
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/config/Riot4KConfig;Lcom/lowbudgetlcs/riot4k/core/ratelimit/RateLimiter;Lio/ktor/client/HttpClient;)V
 	public synthetic fun <init> (Lcom/lowbudgetlcs/riot4k/core/config/Riot4KConfig;Lcom/lowbudgetlcs/riot4k/core/ratelimit/RateLimiter;Lio/ktor/client/HttpClient;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun close ()V
-	public final fun execute (Lcom/lowbudgetlcs/riot4k/core/routes/Route;Ljava/lang/String;[Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun execute (Lio/ktor/http/HttpMethod;Lcom/lowbudgetlcs/riot4k/core/routes/Route;Ljava/lang/String;Ljava/util/List;Ljava/util/Map;Ljava/lang/Object;Lio/ktor/util/reflect/TypeInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 }
 
 public final class com/lowbudgetlcs/riot4k/core/RiotHttpClient$Companion {
@@ -16,6 +16,13 @@ public abstract class com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome
 public final class com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome$Failed : com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome {
 	public fun <init> (Lcom/lowbudgetlcs/riot4k/core/result/RiotResult$Failure;)V
 	public final fun getFailure ()Lcom/lowbudgetlcs/riot4k/core/result/RiotResult$Failure;
+}
+
+public final class com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome$NoContent : com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome {
+	public static final field INSTANCE Lcom/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome$NoContent;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome$NotFound : com/lowbudgetlcs/riot4k/core/RiotHttpClient$RequestOutcome {
@@ -207,14 +214,19 @@ public final class com/lowbudgetlcs/riot4k/core/routes/PlatformRoute : java/lang
 	public static final field ME1 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field NA1 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field OC1 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
+	public static final field PBE1 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
+	public static final field PH2 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field RU Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field SG2 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
+	public static final field TH2 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field TR1 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field TW2 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static final field VN2 Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
 	public final fun getRegional ()Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
+	public final fun getRegionalLor ()Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public fun getSubdomain ()Ljava/lang/String;
+	public final fun getTournamentRegion ()Ljava/lang/String;
 	public final fun toRegional ()Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static fun valueOf (Ljava/lang/String;)Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
 	public static fun values ()[Lcom/lowbudgetlcs/riot4k/core/routes/PlatformRoute;
@@ -222,8 +234,10 @@ public final class com/lowbudgetlcs/riot4k/core/routes/PlatformRoute : java/lang
 
 public final class com/lowbudgetlcs/riot4k/core/routes/RegionalRoute : java/lang/Enum, com/lowbudgetlcs/riot4k/core/routes/Route {
 	public static final field AMERICAS Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
+	public static final field APAC Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static final field ASIA Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static final field ESPORTS Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
+	public static final field ESPORTSEU Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static final field EUROPE Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static final field SEA Lcom/lowbudgetlcs/riot4k/core/routes/RegionalRoute;
 	public static fun getEntries ()Lkotlin/enums/EnumEntries;
@@ -234,5 +248,19 @@ public final class com/lowbudgetlcs/riot4k/core/routes/RegionalRoute : java/lang
 
 public abstract interface class com/lowbudgetlcs/riot4k/core/routes/Route {
 	public abstract fun getSubdomain ()Ljava/lang/String;
+}
+
+public final class com/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute : java/lang/Enum, com/lowbudgetlcs/riot4k/core/routes/Route {
+	public static final field AP Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field BR Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field ESPORTS Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field EU Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field KR Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field LATAM Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static final field NA Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public fun getSubdomain ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
+	public static fun values ()[Lcom/lowbudgetlcs/riot4k/core/routes/ValPlatformRoute;
 }
 

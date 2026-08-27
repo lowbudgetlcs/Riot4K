@@ -70,6 +70,10 @@ jobs:
       run: ./gradlew apiCheck
     - name: Dokka generation check
       run: ./gradlew dokkaGenerate
+    - name: Generated sources are up to date
+      run: |
+        ./gradlew generateRiotApi
+        git diff --exit-code -- . ':(exclude)README.md' || { echo "::error::Generated sources are stale; run ./gradlew generateRiotApi and commit" >&2; exit 1; }
 
   samples:
     name: Samples (jvm, java, android, js, linux)
@@ -125,7 +129,13 @@ jobs:
       run: ./gradlew :riot4k-api:jsNodeProductionLibraryDistribution
     - name: Build mock server
       run: ./gradlew -p samples :mock-riot-server:installDist
-    - name: Install, typecheck, test
+    - name: Build and test the npm package
+      working-directory: riot4k-ts
+      run: |
+        npm ci
+        npm run build
+        npm test
+    - name: Install, typecheck, test the TypeScript sample
       working-directory: samples/languages/typescript
       run: |
         npm ci

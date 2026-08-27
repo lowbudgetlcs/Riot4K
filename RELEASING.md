@@ -44,8 +44,23 @@ gh secret set GPG_KEY_CONTENTS < riot4k-signing.asc
 ```
 
 `RIOT_API_KEY` (for the weekly live-API canary) should already be set.
+`SCHEMA_SYNC_TOKEN` (a fine-grained PAT with contents + pull-requests write)
+lets the daily schema-sync PR trigger the Build workflow; without it the PR
+opens but CI must be run manually.
 
-### 4. Docs custom domain (requires repo admin + DNS access)
+### 4. npm and Swift Package Manager
+
+- **npm**: create the `lowbudgetlcs` npm organization (or make sure you are a
+  member), generate a granular access token with publish rights for
+  `@lowbudgetlcs/riot4k`, and `gh secret set NPM_TOKEN`. The publish workflow
+  runs `npm publish --provenance`, so the token must allow provenance (the
+  default for automation tokens).
+- **SPM**: nothing to register. The publish workflow attaches
+  `Riot4KSDK.xcframework.zip` to the GitHub Release and commits the release's
+  URL and checksum into the root `Package.swift` on `main`; consumers add the
+  repository URL in Xcode or as a `package(url:)` dependency.
+
+### 5. Docs custom domain (requires repo admin + DNS access)
 
 The docs deploy to GitHub Pages on every merge. To serve them at
 `riot4k.lowbudgetlcs.com`:
@@ -74,7 +89,9 @@ root.
    ```
 
    The publish workflow builds every target on macOS, signs the artifacts, and
-   uploads the deployment to the Central Portal as version `0.1.0`.
+   uploads the deployment to the Central Portal as version `0.1.0`; in
+   parallel it publishes `@lowbudgetlcs/riot4k@0.1.0` to npm and attaches the
+   XCFramework to the GitHub Release, then updates `Package.swift` on `main`.
 3. In [central.sonatype.com](https://central.sonatype.com) → **Deployments**,
    review the validated deployment and click **Publish**. (This manual gate can
    be removed later by switching the build to automatic release.)
@@ -88,12 +105,16 @@ root.
 
 - `com.lowbudgetlcs:riot4k-api:<version>` resolves from
   `https://repo1.maven.org/maven2/com/lowbudgetlcs/`.
+- `npm view @lowbudgetlcs/riot4k version` prints the release, and
+  `Package.swift` on `main` points at the release's XCFramework zip.
 - The docs site reflects the release commit.
 - Consumers on all platforms get the new version: the KMP metadata publishes
   jvm/android/ios/macos/linux/js variants from the single artifact set.
 
-## Not yet wired (roadmap)
+## Versioning policy
 
-npm publishing for the JS package and Swift distribution (SPM
-`binaryTarget` + Carthage via a checksummed XCFramework zip attached to GitHub
-Releases) are tracked as the distribution-channels roadmap milestone.
+While the SDK is `0.x`, changes driven by Riot's API reference (fields added or
+removed by the daily [schema sync](.github/workflows/schema-sync.yml)) bump the
+**minor** version, as Riven does; everything else follows semver. CocoaPods and
+Carthage are intentionally not supported: CocoaPods trunk becomes read-only in
+December 2026 and Carthage is unmaintained, so SPM is the only Apple channel.

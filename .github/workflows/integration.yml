@@ -53,6 +53,11 @@ jobs:
         RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
     - name: Build JS distribution
       run: ./gradlew :riot4k-api:jsNodeProductionLibraryDistribution
+    - name: Build the npm package
+      working-directory: riot4k-ts
+      run: |
+        npm ci
+        npm run build
     - name: TypeScript sample
       working-directory: samples/languages/typescript
       run: |

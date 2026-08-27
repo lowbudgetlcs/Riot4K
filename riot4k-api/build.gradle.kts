@@ -62,6 +62,15 @@ kotlin {
     }
 
     sourceSets {
+        commonMain {
+            kotlin.srcDir("src/commonMain/generated/kotlin")
+        }
+        jvmMain {
+            kotlin.srcDir("src/jvmMain/generated/kotlin")
+        }
+        jsMain {
+            kotlin.srcDir("src/jsMain/generated/kotlin")
+        }
         commonMain.dependencies {
             // Models and core types (routes, config, RiotResult) appear in
             // public signatures, so consumers need to see both.

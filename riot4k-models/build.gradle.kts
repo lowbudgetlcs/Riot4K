@@ -43,6 +43,9 @@ kotlin {
     }
 
     sourceSets {
+        commonMain {
+            kotlin.srcDir("src/commonMain/generated/kotlin")
+        }
         commonMain.dependencies {
             // @Serializable models expose serialization types to consumers.
             api(libs.kotlinx.serialization.json)
