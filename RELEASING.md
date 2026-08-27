@@ -7,9 +7,10 @@ cut by pushing a `v*` tag. Both require the one-time setup below.
 
 ### 1. Maven Central namespace (requires DNS access)
 
-1. Create an account at [central.sonatype.com](https://central.sonatype.com)
-   and register the namespace `com.lowbudgetlcs`. The portal displays a
-   **verification key**.
+1. Sign in at [central.sonatype.com](https://central.sonatype.com) (GitHub
+   sign-in is supported) and register the namespace `com.lowbudgetlcs` under
+   **View Namespaces**. The portal displays a **verification key**: a short
+   lowercase alphanumeric string with no prefix.
 2. Add a `TXT` record on the **apex** domain `lowbudgetlcs.com` whose value is
    that key (the portal checks the apex only — not a subdomain). Create the
    record *before* clicking verify; a failed early attempt caches NXDOMAIN and
@@ -47,10 +48,11 @@ gh secret set GPG_KEY_CONTENTS < riot4k-signing.asc
 ### 4. Docs custom domain (requires repo admin + DNS access)
 
 The docs deploy to GitHub Pages on every merge. To serve them at
-`docs.lowbudgetlcs.com`:
+`riot4k.lowbudgetlcs.com`:
 
-1. DNS: `CNAME` record `docs.lowbudgetlcs.com` → `lowbudgetlcs.github.io`.
-2. Repo **Settings → Pages → Custom domain**: `docs.lowbudgetlcs.com`, then
+1. DNS: `CNAME` record `riot4k.lowbudgetlcs.com` → `lowbudgetlcs.github.io`
+   (the docs workflow writes a matching `CNAME` file into the Pages artifact).
+2. Repo **Settings → Pages → Custom domain**: `riot4k.lowbudgetlcs.com`, then
    enable **Enforce HTTPS** once the certificate provisions (minutes to an
    hour).
 3. Recommended: verify the domain for the org (**Org settings → Pages →
