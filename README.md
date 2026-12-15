@@ -8,9 +8,7 @@ This project is in early development stages, **use at your own risk**.
 
 We aim for Riot4k to be a modern, type-safe, and asynchronous Riot Games API SDK, built entirely in Kotlin.
 
-We wish to be the *first and only* Riot library capable of sharing logic. Truly write once, run everywhere. No more writing separate API clients for the app and the server - or even worse, picking up different libraries of varying qualities.
-
-We want to enable high-traffic applications by properly applying Coroutines.
+We wish to be the *first and only* Riot library capable of sharing logic. Truly write once, run everywhere. No more writing separate API clients for the app and the server, or even worse, picking up different libraries of varying qualities.
 
 ## Compatibility
 
