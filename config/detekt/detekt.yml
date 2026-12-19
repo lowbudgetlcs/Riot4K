@@ -1,0 +1,23 @@
+comments:
+  UndocumentedPublicClass:
+    active: true
+    excludes: ['**/*Test/**']
+  UndocumentedPublicFunction:
+    active: true
+    excludes: ['**/*Test/**']
+  UndocumentedPublicProperty:
+    active: true
+    excludes: ['**/*Test/**']
+
+style:
+  MaxLineLength:
+    active: false
+  NewLineAtEndOfFile:
+    active: false
+
+complexity:
+  LongParameterList:
+    ignoreDefaultParameters: true
+  TooManyFunctions:
+    ignorePrivate: true
+    excludes: ['**/*Test/**']

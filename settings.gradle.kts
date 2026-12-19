@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google()
         mavenCentral()
@@ -13,5 +14,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Riot4k"
-include(":library")
+rootProject.name = "Riot4K"
+include(":riot4k")
+include(":riot4k-core")
+include(":riot4k-models")
