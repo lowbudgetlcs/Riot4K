@@ -1,14 +1,17 @@
 import com.android.build.api.dsl.androidLibrary
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation
 
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
     id("com.android.kotlin.multiplatform.library")
+    id("org.jetbrains.kotlin.plugin.serialization")
 }
 
 val catalog = extensions.getByType<VersionCatalogsExtension>().named("libs")
 
 kotlin {
+    explicitApi()
     jvm {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_11)
@@ -18,6 +21,10 @@ kotlin {
     iosSimulatorArm64()
     macosArm64()
     linuxX64()
+    @OptIn(ExperimentalAbiValidation::class)
+    abiValidation {
+        filters { exclude { annotatedWith.add("com.lowbudgetlcs.riot4k.core.InternalRiot4KApi") } }
+    }
     androidLibrary {
         namespace = "com.lowbudgetlcs." + project.name.replace('-', '.')
         withHostTestBuilder {}.configure {}
